@@ -113,4 +113,3 @@ ConfigMap의 현재 설정은 `APP\_TITLE: "방명록 (k8s)"`, `THEME\_COLOR: "#
 * CI가 이미지를 게시해도 Git의 `image:` 값이 그대로면 Argo CD는 새 이미지를 배포하지 않는다.
 * `Synced`만으로 서비스가 정상이라는 뜻은 아니다. `Healthy`, Deployment `READY`, Pod 이벤트와 로그를 함께 확인해야 한다.
 * GitOps 환경에서 운영 변경은 Git의 PR과 병합 기록으로 남기는 것이 재현과 되돌리기에 유리하다.
-
