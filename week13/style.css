@@ -32,6 +32,10 @@ figcaption{color:var(--muted);font-size:clamp(14px,1.05vw,17px);line-height:1.4;
 .error-evidence{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0;margin:10px 0;overflow-wrap:anywhere}
 .error-evidence p{font-size:clamp(20px,1.7vw,27px);line-height:1.5;margin:6px 0}
 .error-evidence code{font-size:.94em}
+.revision-comparison{display:grid;gap:12px}
+.revision-comparison .image-button{width:min(1000px,100%)}
+.revision-comparison img{width:100%;height:auto}
+.revision-comparison figcaption{margin-top:3px}
 .readiness-image .image-button{width:min(950px,100%)}
 .readiness-image img{width:100%;height:clamp(260px,39vh,350px);object-fit:cover;object-position:left top}
 .selfheal-image img{width:min(1000px,100%)}
