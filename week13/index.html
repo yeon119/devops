@@ -89,20 +89,21 @@
       </div>
     </section>
 
-    <section class="slide" data-title="이미지를 가져오지 못한 이유">
+    <section class="slide" data-title="Argo CD가 이전 커밋을 볼 때">
       <header class="slide-header">
         <p class="eyebrow">04 / 어려웠던 점</p>
-        <h2>이미지를 가져오지 못한 이유</h2>
+        <h2>Argo CD가 이전 커밋을 볼 때</h2>
       </header>
-      <p class="lead">새 Pod가 <code>ImagePullBackOff</code> 상태에 머물렀습니다.</p>
-      <div class="error-evidence" aria-label="Pod 이벤트의 오류 메시지">
-        <p><strong>Pod 이벤트</strong></p>
-        <p><code>Failed to pull image "ghcr.io/yeon119/guestbook:65046e4"</code></p>
-        <p><code>401 Unauthorized</code></p>
-      </div>
-      <div class="two-columns">
-        <p><strong>원인 확인</strong><br>이미지 태그는 있었지만 GHCR 패키지가 비공개</p>
-        <p><strong>조치</strong><br>패키지 공개 설정을 확인하고 다시 배포 상태 점검</p>
+      <p class="lead">Git에는 복제본 5개, 클러스터에는 4개가 남아 있었습니다.</p>
+      <div class="revision-comparison">
+        <figure class="evidence">
+          <button class="image-button" data-image="assets/argo-revision-before.png" data-caption="변경 전: Git HEAD와 Argo CD sync revision이 다름"><img src="assets/argo-revision-before.png" alt="Git HEAD 892e9da와 Argo CD sync revision 02225c3이 다르게 표시됨"></button>
+          <figcaption>변경 전: Git HEAD와 Argo CD revision 불일치 · 클릭 시 확대</figcaption>
+        </figure>
+        <figure class="evidence">
+          <button class="image-button" data-image="assets/argo-revision-after.png" data-caption="새로고침 후: Argo CD revision이 Git HEAD와 같아지고 Deployment 5/5"><img src="assets/argo-revision-after.png" alt="새로고침 뒤 Argo CD sync revision이 Git HEAD와 같아지고 guestbook Deployment가 5/5로 표시됨"></button>
+          <figcaption>새로고침 후: revision 일치 · Deployment 5/5 · 클릭 시 확대</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -137,7 +138,7 @@
         <div>
           <h3>다시 한다면 먼저 할 일</h3>
           <ol>
-            <li>이미지 공개 여부와 태그 확인</li>
+            <li>Git HEAD와 Argo CD revision 비교</li>
             <li><code>get → describe → logs</code> 순서로 상태 확인</li>
             <li>배포 후 브라우저 화면과 저장 방식까지 확인</li>
           </ol>
